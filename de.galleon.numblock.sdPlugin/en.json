@@ -18,7 +18,7 @@
     "Name": "Operator Dial",
     "Tooltip": "Rotary dial for + / − or × / ÷ with debouncing and customizable press action.",
     "Encoder": {
-      "TriggerDescriptions": {
+      "TriggerDescription": {
         "Rotate": "Math operators (+ / − or × / ÷)",
         "Push": "Secondary key (= / Esc / Backspace / Profile)"
       }

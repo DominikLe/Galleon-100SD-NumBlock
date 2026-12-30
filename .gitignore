@@ -1,5 +1,6 @@
 __pycache__/
 *.pyc
 _profile_stage/
+dist/de.galleon.numblock.streamDeckPlugin
 .DS_Store
 Thumbs.db

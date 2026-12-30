@@ -4,6 +4,7 @@
   "Name": "Galleon NumBlock",
   "Version": "1.5.0.0",
   "Author": "Dominik",
+  "URL": "https://github.com/DominikLe/Galleon-100SD-NumBlock",
   "Description": "Full 3×4 NumBlock plugin for the Corsair Galleon 100 SD with math operators on the rotary dials (+ / − and × / ÷) and customizable multi-function keys (short press, double-click, long press & profile switching).",
   "Category": "Galleon NumBlock",
   "CategoryIcon": "imgs/categoryIcon",
@@ -12,7 +13,7 @@
   "CodePathWin": "bin/GalleonNumBlock.exe",
   "SDKVersion": 2,
   "Software": {
-    "MinimumVersion": "6.0"
+    "MinimumVersion": "6.4"
   },
   "OS": [
     {
@@ -25,8 +26,7 @@
       "Name": "GalleonNumBlock",
       "DeviceType": 12,
       "Readonly": false,
-      "DontAutoSwitchWhenInstalled": true,
-      "AutoInstall": true
+      "DontAutoSwitchWhenInstalled": true
     }
   ],
   "Actions": [
@@ -88,7 +88,7 @@
       "PropertyInspectorPath": "ui/dial.html",
       "Encoder": {
         "layout": "layouts/dial.json",
-        "TriggerDescriptions": {
+        "TriggerDescription": {
           "Rotate": "Math operators (+ / − or × / ÷)",
           "Push": "Secondary key (= / Esc / Backspace / Profile)"
         }
