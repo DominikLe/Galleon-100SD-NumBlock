@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <title>Rechenzeichen-Dial</title>
+  <style>
+    :root { --bg: #2d2d2d; --fg: #d8d8d8; --muted: #9a9a9a; --input: #3d3d3d; --border: #4a4a4a; --accent: #4cafff; }
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 12px; }
+    body { margin: 0; padding: 10px 14px; background: var(--bg); color: var(--fg); }
+    .row { display: flex; align-items: center; margin-bottom: 9px; gap: 8px; }
+    label { width: 118px; color: var(--muted); text-align: right; flex-shrink: 0; }
+    select, input[type="number"], input[type="text"] {
+      flex: 1; background: var(--input); color: var(--fg); border: 1px solid var(--border);
+      border-radius: 3px; padding: 4px 6px; outline: none;
+    }
+    select:focus, input:focus { border-color: var(--accent); }
+    .check-row { display: flex; align-items: center; margin: 7px 0 7px 126px; gap: 6px; }
+    .check-row label { width: auto; text-align: left; color: var(--fg); cursor: pointer; }
+    .hint { margin: 6px 0 0 126px; color: var(--muted); font-size: 11px; line-height: 1.4; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="row">
+    <label for="preset">Modus</label>
+    <select id="preset">
+      <option value="plus_minus" selected>Links: +  |  Rechts: −</option>
+      <option value="mul_div">Links: ×  |  Rechts: ÷</option>
+      <option value="custom">Benutzerdefiniert</option>
+    </select>
+  </div>
+
+  <div id="customBlock" class="hidden">
+    <div class="row">
+      <label for="leftKey">Links drehen</label>
+      <select id="leftKey">
+        <option value="add">+ (Numpad +)</option>
+        <option value="subtract">− (Numpad −)</option>
+        <option value="multiply">× (Numpad ×)</option>
+        <option value="divide">÷ (Numpad ÷)</option>
+        <option value="equals">=</option>
+        <option value="backspace">Zurück (Backspace)</option>
+      </select>
+    </div>
+    <div class="row">
+      <label for="rightKey">Rechts drehen</label>
+      <select id="rightKey">
+        <option value="subtract">− (Numpad −)</option>
+        <option value="add">+ (Numpad +)</option>
+        <option value="divide">÷ (Numpad ÷)</option>
+        <option value="multiply">× (Numpad ×)</option>
+        <option value="equals">=</option>
+        <option value="backspace">Zurück (Backspace)</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="row">
+    <label for="pressKey">Dial drücken</label>
+    <select id="pressKey">
+      <option value="equals">=</option>
+      <option value="esc">Esc (Eingabe löschen)</option>
+      <option value="backspace">Zurück (Backspace)</option>
+      <option value="enter">Enter (Numpad)</option>
+      <option value="numlock">NumLock</option>
+      <option value="profile_numblock">NumBlock öffnen (Plugin-Profil)</option>
+      <option value="profile_back">Vorheriges / Standard-Profil</option>
+      <option value="profile_named">Profil wechseln (Name)</option>
+      <option value="none">Keine Aktion</option>
+    </select>
+  </div>
+
+  <div id="profileRow" class="row hidden">
+    <label for="profileName">Profilname</label>
+    <input id="profileName" type="text" placeholder="Exakter Profilname" />
+  </div>
+
+  <div id="pageRow" class="row hidden">
+    <label for="profilePage">Ziel-Seite</label>
+    <select id="profilePage">
+      <option value="-1" selected>Standard (nicht ändern)</option>
+      <option value="0">Seite 1 (Index 0)</option>
+      <option value="1">Seite 2 (Index 1)</option>
+      <option value="2">Seite 3 (Index 2)</option>
+      <option value="3">Seite 4 (Index 3)</option>
+      <option value="4">Seite 5 (Index 4)</option>
+      <option value="5">Seite 6 (Index 5)</option>
+      <option value="6">Seite 7 (Index 6)</option>
+      <option value="7">Seite 8 (Index 7)</option>
+      <option value="8">Seite 9 (Index 8)</option>
+      <option value="9">Seite 10 (Index 9)</option>
+    </select>
+  </div>
+
+  <div class="row">
+    <label for="bgOpacity">Deckkraft</label>
+    <input id="bgOpacity" type="range" min="0" max="100" step="5" value="65" style="flex:1; accent-color: var(--accent);" />
+    <span id="bgOpacityVal" style="width: 38px; text-align: right; color: var(--fg);">65 %</span>
+  </div>
+
+  <div class="row">
+    <label for="debounceMs">Entprellung (ms)</label>
+    <input id="debounceMs" type="number" min="0" max="1000" step="20" value="180" />
+  </div>
+
+  <div class="check-row">
+    <input id="useBuiltinIcon" type="checkbox" checked />
+    <label for="useBuiltinIcon">Display-Grafik automatisch setzen</label>
+  </div>
+
+  <div class="hint">
+    Die Entprellung (180 ms) verhindert versehentliches „+++“ beim schnellen Drehen. Auf 0 setzen für jeden einzelnen Rastpunkt.
+  </div>
+
+  <script>
+    let ws, uuid, settings = {};
+    function connectElgatoStreamDeckSocket(inPort, inUUID, inRegisterEvent, inInfo, inActionInfo) {
+      uuid = inUUID;
+      const actionInfo = JSON.parse(inActionInfo);
+      settings = (actionInfo.payload && actionInfo.payload.settings) || {};
+      applyToUI();
+      ws = new WebSocket("ws://127.0.0.1:" + inPort);
+      ws.onopen = () => ws.send(JSON.stringify({ event: inRegisterEvent, uuid }));
+      ws.onmessage = (e) => {
+        const msg = JSON.parse(e.data);
+        if (msg.event === "didReceiveSettings" && msg.payload) {
+          settings = msg.payload.settings || {};
+          applyToUI();
+        }
+      };
+    }
+    function updateVisibility() {
+      const press = document.getElementById("pressKey").value;
+      document.getElementById("customBlock").classList.toggle("hidden", document.getElementById("preset").value !== "custom");
+      document.getElementById("profileRow").classList.toggle("hidden", press !== "profile_named");
+      document.getElementById("pageRow").classList.toggle("hidden", press !== "profile_back" && press !== "profile_named" && press !== "profile_numblock");
+    }
+    function applyToUI() {
+      const preset = settings.preset || "plus_minus";
+      document.getElementById("preset").value = preset;
+      document.getElementById("leftKey").value = settings.leftKey || "add";
+      document.getElementById("rightKey").value = settings.rightKey || "subtract";
+      document.getElementById("pressKey").value = settings.pressKey || (preset === "mul_div" ? "esc" : "equals");
+      document.getElementById("profileName").value = settings.profileName || "";
+      document.getElementById("profilePage").value = settings.profilePage !== undefined ? String(settings.profilePage) : "-1";
+      const op = settings.bgOpacity !== undefined ? settings.bgOpacity : 65;
+      document.getElementById("bgOpacity").value = op;
+      document.getElementById("bgOpacityVal").textContent = op + " %";
+      document.getElementById("debounceMs").value = settings.debounceMs !== undefined ? settings.debounceMs : 180;
+      document.getElementById("useBuiltinIcon").checked = settings.useBuiltinIcon !== undefined ? settings.useBuiltinIcon : true;
+      updateVisibility();
+    }
+    function save(fromPresetChange) {
+      const preset = document.getElementById("preset").value;
+      if (fromPresetChange) {
+        document.getElementById("pressKey").value = (preset === "mul_div") ? "esc" : "equals";
+      }
+      updateVisibility();
+      settings = {
+        preset,
+        leftKey: document.getElementById("leftKey").value,
+        rightKey: document.getElementById("rightKey").value,
+        pressKey: document.getElementById("pressKey").value,
+        profileName: document.getElementById("profileName").value.trim(),
+        profilePage: parseInt(document.getElementById("profilePage").value, 10),
+        bgOpacity: parseInt(document.getElementById("bgOpacity").value, 10),
+        debounceMs: parseInt(document.getElementById("debounceMs").value, 10) || 0,
+        useBuiltinIcon: document.getElementById("useBuiltinIcon").checked
+      };
+      if (ws && ws.readyState === 1) {
+        ws.send(JSON.stringify({ event: "setSettings", context: uuid, payload: settings }));
+      }
+    }
+    document.getElementById("preset").addEventListener("change", () => save(true));
+    document.getElementById("bgOpacity").addEventListener("input", () => {
+      document.getElementById("bgOpacityVal").textContent = document.getElementById("bgOpacity").value + " %";
+      save(false);
+    });
+    ["leftKey", "rightKey", "pressKey", "profileName", "profilePage", "debounceMs", "useBuiltinIcon"].forEach(id => {
+      document.getElementById(id).addEventListener("change", () => save(false));
+    });
+  </script>
+</body>
+</html>

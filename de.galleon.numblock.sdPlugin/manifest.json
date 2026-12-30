@@ -1,0 +1,104 @@
+{
+  "$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
+  "UUID": "de.galleon.numblock",
+  "Name": "Galleon NumBlock",
+  "Version": "1.4.0.0",
+  "Author": "Dominik",
+  "Description": "Vollwertiges 3×4 NumBlock-Plugin für die Corsair Galleon 100 SD mit Rechenzeichen auf den Drehreglern (+ / − und × / ÷) sowie frei belegbarer Multifunktion (Kurz drücken, Doppelklick, Lange gedrückt halten & Profilwechsel).",
+  "Category": "Galleon NumBlock",
+  "CategoryIcon": "imgs/categoryIcon",
+  "Icon": "imgs/pluginIcon",
+  "CodePath": "bin/GalleonNumBlock.exe",
+  "CodePathWin": "bin/GalleonNumBlock.exe",
+  "SDKVersion": 2,
+  "Software": {
+    "MinimumVersion": "6.0"
+  },
+  "OS": [
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    }
+  ],
+  "Profiles": [
+    {
+      "Name": "GalleonNumBlock",
+      "DeviceType": 12,
+      "Readonly": false,
+      "DontAutoSwitchWhenInstalled": true,
+      "AutoInstall": true
+    }
+  ],
+  "Actions": [
+    {
+      "UUID": "de.galleon.numblock.open",
+      "Name": "NumBlock öffnen",
+      "Tooltip": "Öffnet das eingebettete Galleon-NumBlock-Profil (Rücksprung per Enter lange halten).",
+      "Icon": "imgs/actionKey",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "imgs/pluginIcon",
+          "ShowTitle": false
+        }
+      ]
+    },
+    {
+      "UUID": "de.galleon.numblock.key",
+      "Name": "NumBlock Taste",
+      "Tooltip": "Sendet echte Numpad-Tasten (0–9, Komma, etc.) inkl. Auto-NumLock sowie optionalem Doppelklick & Gedrückt-halten.",
+      "Icon": "imgs/actionKey",
+      "Controllers": [
+        "Keypad"
+      ],
+      "PropertyInspectorPath": "ui/key.html",
+      "States": [
+        {
+          "Image": "imgs/keys/num_5",
+          "ShowTitle": false
+        }
+      ]
+    },
+    {
+      "UUID": "de.galleon.numblock.enter",
+      "Name": "Enter / Multifunktion",
+      "Tooltip": "Frei belegbare Multifunktionstaste: Kurz drücken = Enter, Doppelklick & Lange gedrückt halten frei belegbar (z. B. Profil zurück, Backspace, Esc).",
+      "Icon": "imgs/actionEnter",
+      "Controllers": [
+        "Keypad"
+      ],
+      "PropertyInspectorPath": "ui/enter.html",
+      "States": [
+        {
+          "Image": "imgs/keys/enter_hold_profile",
+          "ShowTitle": false
+        }
+      ]
+    },
+    {
+      "UUID": "de.galleon.numblock.dial",
+      "Name": "Rechenzeichen-Dial",
+      "Tooltip": "Drehregler für + / − oder × / ÷ inkl. Entprellung und frei belegbarer Druck-Aktion.",
+      "Icon": "imgs/actionDial",
+      "Controllers": [
+        "Encoder"
+      ],
+      "PropertyInspectorPath": "ui/dial.html",
+      "Encoder": {
+        "layout": "layouts/dial.json",
+        "TriggerDescriptions": {
+          "Rotate": "Rechenzeichen (+ / − oder × / ÷)",
+          "Push": "Zusatztaste (= / Esc / Zurück / Profil)"
+        }
+      },
+      "States": [
+        {
+          "Image": "imgs/keys/add",
+          "ShowTitle": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "id": "de.galleon.numblock.dial.layout",
+  "items": [
+    {
+      "key": "bg",
+      "type": "pixmap",
+      "rect": [0, 0, 200, 100],
+      "value": "imgs/dials/plus_minus_eq@2x.png"
+    }
+  ]
+}
