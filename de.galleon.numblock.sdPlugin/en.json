@@ -1,0 +1,27 @@
+{
+  "Description": "Full 3×4 NumBlock plugin for the Corsair Galleon 100 SD with math operators on the rotary dials (+ / − and × / ÷) and customizable multi-function keys (short press, double-click, long press & profile switching).",
+  "Name": "Galleon NumBlock",
+  "Category": "Galleon NumBlock",
+  "de.galleon.numblock.open": {
+    "Name": "Open NumBlock",
+    "Tooltip": "Opens the bundled Galleon NumBlock profile (hold Enter to return)."
+  },
+  "de.galleon.numblock.key": {
+    "Name": "NumBlock Key",
+    "Tooltip": "Sends true numpad keys (0–9, decimal, etc.) with Auto-NumLock and optional double-click & long press."
+  },
+  "de.galleon.numblock.enter": {
+    "Name": "Enter / Multi-Function",
+    "Tooltip": "Customizable multi-function key: short press = Enter, double-click & long press freely assignable (e.g. previous profile, Backspace, Esc)."
+  },
+  "de.galleon.numblock.dial": {
+    "Name": "Operator Dial",
+    "Tooltip": "Rotary dial for + / − or × / ÷ with debouncing and customizable press action.",
+    "Encoder": {
+      "TriggerDescriptions": {
+        "Rotate": "Math operators (+ / − or × / ÷)",
+        "Push": "Secondary key (= / Esc / Backspace / Profile)"
+      }
+    }
+  }
+}

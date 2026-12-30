@@ -246,6 +246,7 @@ namespace GalleonNumBlock
         private static readonly ConcurrentDictionary<string, ContextState> _contexts = new ConcurrentDictionary<string, ContextState>();
         private static readonly ConcurrentDictionary<string, string> _imageCache = new ConcurrentDictionary<string, string>();
         private static string _pluginDir;
+        private static string _language = "en";
 
         private static void Main(string[] args)
         {
@@ -255,13 +256,16 @@ namespace GalleonNumBlock
                 _pluginDir = AppDomain.CurrentDomain.BaseDirectory;
             }
 
-            string port = null, pluginUuid = null, registerEvent = null;
+            string port = null, pluginUuid = null, registerEvent = null, infoJson = null;
             for (int i = 0; i < args.Length - 1; i++)
             {
                 if (args[i] == "-port") port = args[i + 1];
                 else if (args[i] == "-pluginUUID") pluginUuid = args[i + 1];
                 else if (args[i] == "-registerEvent") registerEvent = args[i + 1];
+                else if (args[i] == "-info") infoJson = args[i + 1];
             }
+
+            _language = DetectLanguage(infoJson);
 
             if (string.IsNullOrEmpty(port) || string.IsNullOrEmpty(pluginUuid) || string.IsNullOrEmpty(registerEvent))
             {
@@ -270,6 +274,29 @@ namespace GalleonNumBlock
 
             _pluginUuid = pluginUuid;
             RunAsync(port, pluginUuid, registerEvent).GetAwaiter().GetResult();
+        }
+
+        private static string DetectLanguage(string infoJson)
+        {
+            if (string.IsNullOrEmpty(infoJson)) return "en";
+            try
+            {
+                var info = _json.DeserializeObject(infoJson) as Dictionary<string, object>;
+                if (info != null && info.ContainsKey("application"))
+                {
+                    var app = info["application"] as Dictionary<string, object>;
+                    string lang = GetString(app, "language");
+                    if (!string.IsNullOrEmpty(lang) && lang.StartsWith("de", StringComparison.OrdinalIgnoreCase))
+                    {
+                        return "de";
+                    }
+                }
+            }
+            catch
+            {
+                // Default to English on parse error
+            }
+            return "en";
         }
 
         private static async Task RunAsync(string port, string pluginUuid, string registerEvent)
@@ -695,9 +722,16 @@ namespace GalleonNumBlock
                 string imgName = keyId;
                 if (keyId == "enter")
                 {
-                    if (holdKey == "profile_back" || holdKey == "profile_named" || holdKey == "profile_numblock") imgName = "enter_hold_profile";
-                    else if (holdKey == "backspace") imgName = "enter_hold_back";
-                    else imgName = "enter";
+                    if (holdKey == "profile_back" || holdKey == "profile_named" || holdKey == "profile_numblock")
+                        imgName = (_language == "de") ? "enter_hold_profile_de" : "enter_hold_profile";
+                    else if (holdKey == "backspace")
+                        imgName = "enter_hold_back";
+                    else
+                        imgName = "enter";
+                }
+                else if (keyId == "decimal")
+                {
+                    imgName = (_language == "de") ? "decimal_de" : "decimal";
                 }
 
                 string dataUri = LoadImageDataUri(Path.Combine("imgs", "keys", imgName + "@2x.png"));

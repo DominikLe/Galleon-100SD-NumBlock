@@ -1,39 +1,44 @@
-# Galleon NumBlock – Stream Deck Plugin für Corsair Galleon 100 SD
+# Galleon NumBlock – Stream Deck Plugin for Corsair Galleon 100 SD
 
-Ein leichtgewichtiges, natives Windows-Plugin für das integrierte Elgato Stream Deck der **Corsair Galleon 100 SD** (3×4 LCD-Tasten + 2 Drehregler + 5"-IPS-Display) — ganz ohne Drittanbieter-Plugins oder externe Runtimes.
+A lightweight, native Windows plugin for the integrated Elgato Stream Deck on the **Corsair Galleon 100 SD** (3×4 LCD keys + 2 rotary dials + 5" IPS display) — with no third-party plugins or external runtimes required.
 
-![Layout-Vorschau](docs/preview_layout.png)
+![Layout Preview](docs/preview_layout.png)
 
 ## Features
 
-- **Vollwertiges 3×4 NumBlock:** Echte Windows-Numpad-Scancodes (`VK_NUMPAD0`–`9`, `VK_DECIMAL`, `VK_ADD`, `VK_SUBTRACT`, `VK_MULTIPLY`, `VK_DIVIDE`, `Numpad Enter`) via Win32 `SendInput`.
-- **Rechenzeichen auf den Drehreglern:**
-  - **Linker Dial:** Links drehen = `+`, Rechts drehen = `−`, Drücken = `=` *(frei anpassbar)*.
-  - **Rechter Dial:** Links drehen = `×`, Rechts drehen = `÷`, Drücken = `Esc` *(frei anpassbar)*.
-  - **Live-Transparenzregler (`0–100 %`):** Deckkraft der Dial-Grafiken live per Schieberegler einstellbar (von komplett transparent bis Rauchglas oder voll deckend).
-  - **Dial-Entprellung (`180 ms`):** Verhindert versehentliches `+++` beim schnellen Drehen (einstellbar bis `0 ms`).
-- **3-fach-Multifunktionstaste (Enter / NumBlock Taste):**
-  - **Kurz drücken**, **Doppelklick** und **Lange drücken** frei belegbar (z. B. `Enter`, `Backspace` mit Auto-Repeat, `NumBlock öffnen`, `Vorheriges Profil`).
-- **Auto-NumLock:** Aktiviert NumLock bei Bedarf automatisch vor Zifferneingaben *(abschaltbar)*.
-- **Eingebettetes Universal-Profil (`GalleonNumBlock`):** Funktioniert sofort out-of-the-box auf jeder Galleon 100 SD (`DeviceType: 12` / `GRETSCH`) ohne persönliche Daten — inkl. automatischem Hin- und Rücksprung.
+- **Full 3×4 Numpad:** Sends true Windows numpad scan codes (`VK_NUMPAD0`–`9`, `VK_DECIMAL`, `VK_ADD`, `VK_SUBTRACT`, `VK_MULTIPLY`, `VK_DIVIDE`, `Numpad Enter`) via Win32 `SendInput`.
+- **Math Operators on the Rotary Dials:**
+  - **Left Dial:** Rotate left = `+`, Rotate right = `−`, Press = `=` *(customizable)*.
+  - **Right Dial:** Rotate left = `×`, Rotate right = `÷`, Press = `Esc` *(customizable)*.
+  - **Live Opacity Slider (`0–100%`):** Adjust dial graphic opacity live via slider (from fully transparent to smoked glass or fully opaque).
+  - **Dial Debouncing (`180 ms`):** Prevents accidental `+++` bursts when turning quickly (configurable down to `0 ms`).
+- **3-Way Multi-Function Key (Enter / NumBlock Key):**
+  - **Short press**, **double-click**, and **long press** are freely assignable (e.g., `Enter`, `Backspace` with auto-repeat, open NumBlock, return to previous profile).
+- **Auto-NumLock:** Automatically turns NumLock on before entering digits if needed *(can be disabled)*.
+- **Multi-Language Support (EN / DE):** Plugin actions, Property Inspector UI, and localized key icons (`.` / `,` and `HOLD: PROFILE` / `HOLD: PROFIL`) automatically adapt to your Elgato Stream Deck language.
+- **Bundled Universal Profile (`GalleonNumBlock`):** Works out of the box on any Galleon 100 SD (`DeviceType: 12` / `GRETSCH`) with no personal data — including automatic jump-in and return.
 
 ## Installation
 
-1. Lade [dist/GalleonNumBlock.streamDeckPlugin](dist/GalleonNumBlock.streamDeckPlugin) (oder das aktuelle Release) herunter.
-2. **Doppelklick** auf `GalleonNumBlock.streamDeckPlugin` — Elgato Stream Deck installiert Plugin und Profil automatisch.
-3. Auf deiner Startseite eine Taste mit **„NumBlock öffnen“** (1-Klick) oder **„Enter / Multifunktion“** (*Lange drücken: `NumBlock öffnen (Plugin-Profil)`*) belegen.
-4. Im NumBlock springt **Enter lange halten** automatisch wieder zurück auf deine vorherige Seite/dein vorheriges Profil.
+1. Download [dist/GalleonNumBlock.streamDeckPlugin](dist/GalleonNumBlock.streamDeckPlugin) (or the latest release).
+2. **Double-click** `GalleonNumBlock.streamDeckPlugin` — Elgato Stream Deck automatically installs both the plugin and the bundled profile.
+3. On your main page, assign a key to **"Open NumBlock"** *(1-click)* or **"Enter / Multi-Function"** *(Long press: `Open NumBlock (Plugin profile)`)*.
+4. Inside the NumBlock profile, **holding Enter** automatically switches back to your previous page/profile.
 
-## Selbst bauen (Windows)
+## Building from Source (Windows)
 
-Voraussetzungen: Windows 10/11 (`.NET Framework 4.x csc.exe` ist vorinstalliert) + Python 3 mit `Pillow` (`pip install pillow`).
+Prerequisites: Windows 10/11 (`.NET Framework 4.x csc.exe` is preinstalled) + Python 3 with `Pillow` (`pip install pillow`).
 
 ```powershell
 .\build.ps1
 ```
 
-Das Skript generiert alle Icons, baut das eingebettete `.streamDeckProfile`, kompiliert `bin/GalleonNumBlock.exe`, führt den WebSocket-Selbsttest aus und packt `dist/GalleonNumBlock.streamDeckPlugin`.
+The script generates all icons, builds the bundled `.streamDeckProfile`, compiles `bin/GalleonNumBlock.exe`, runs the WebSocket self-test, and packages `dist/GalleonNumBlock.streamDeckPlugin`.
 
-## Lizenz
+## AI Disclaimer
 
-MIT — siehe [LICENSE](LICENSE).
+Parts of the source code, scripts, icons, and documentation in this repository were created or refined with the assistance of AI tools and subsequently reviewed and tested. As with any open-source software, please review the code before use — it is provided "as is" without warranty of any kind.
+
+## License
+
+MIT — see [LICENSE](LICENSE).

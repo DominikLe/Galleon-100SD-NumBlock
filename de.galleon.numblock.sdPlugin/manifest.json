@@ -2,9 +2,9 @@
   "$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
   "UUID": "de.galleon.numblock",
   "Name": "Galleon NumBlock",
-  "Version": "1.4.0.0",
+  "Version": "1.5.0.0",
   "Author": "Dominik",
-  "Description": "Vollwertiges 3×4 NumBlock-Plugin für die Corsair Galleon 100 SD mit Rechenzeichen auf den Drehreglern (+ / − und × / ÷) sowie frei belegbarer Multifunktion (Kurz drücken, Doppelklick, Lange gedrückt halten & Profilwechsel).",
+  "Description": "Full 3×4 NumBlock plugin for the Corsair Galleon 100 SD with math operators on the rotary dials (+ / − and × / ÷) and customizable multi-function keys (short press, double-click, long press & profile switching).",
   "Category": "Galleon NumBlock",
   "CategoryIcon": "imgs/categoryIcon",
   "Icon": "imgs/pluginIcon",
@@ -32,8 +32,8 @@
   "Actions": [
     {
       "UUID": "de.galleon.numblock.open",
-      "Name": "NumBlock öffnen",
-      "Tooltip": "Öffnet das eingebettete Galleon-NumBlock-Profil (Rücksprung per Enter lange halten).",
+      "Name": "Open NumBlock",
+      "Tooltip": "Opens the bundled Galleon NumBlock profile (hold Enter to return).",
       "Icon": "imgs/actionKey",
       "Controllers": [
         "Keypad"
@@ -47,8 +47,8 @@
     },
     {
       "UUID": "de.galleon.numblock.key",
-      "Name": "NumBlock Taste",
-      "Tooltip": "Sendet echte Numpad-Tasten (0–9, Komma, etc.) inkl. Auto-NumLock sowie optionalem Doppelklick & Gedrückt-halten.",
+      "Name": "NumBlock Key",
+      "Tooltip": "Sends true numpad keys (0–9, decimal, etc.) with Auto-NumLock and optional double-click & long press.",
       "Icon": "imgs/actionKey",
       "Controllers": [
         "Keypad"
@@ -63,8 +63,8 @@
     },
     {
       "UUID": "de.galleon.numblock.enter",
-      "Name": "Enter / Multifunktion",
-      "Tooltip": "Frei belegbare Multifunktionstaste: Kurz drücken = Enter, Doppelklick & Lange gedrückt halten frei belegbar (z. B. Profil zurück, Backspace, Esc).",
+      "Name": "Enter / Multi-Function",
+      "Tooltip": "Customizable multi-function key: short press = Enter, double-click & long press freely assignable (e.g. previous profile, Backspace, Esc).",
       "Icon": "imgs/actionEnter",
       "Controllers": [
         "Keypad"
@@ -79,8 +79,8 @@
     },
     {
       "UUID": "de.galleon.numblock.dial",
-      "Name": "Rechenzeichen-Dial",
-      "Tooltip": "Drehregler für + / − oder × / ÷ inkl. Entprellung und frei belegbarer Druck-Aktion.",
+      "Name": "Operator Dial",
+      "Tooltip": "Rotary dial for + / − or × / ÷ with debouncing and customizable press action.",
       "Icon": "imgs/actionDial",
       "Controllers": [
         "Encoder"
@@ -89,8 +89,8 @@
       "Encoder": {
         "layout": "layouts/dial.json",
         "TriggerDescriptions": {
-          "Rotate": "Rechenzeichen (+ / − oder × / ÷)",
-          "Push": "Zusatztaste (= / Esc / Zurück / Profil)"
+          "Rotate": "Math operators (+ / − or × / ÷)",
+          "Push": "Secondary key (= / Esc / Backspace / Profile)"
         }
       },
       "States": [

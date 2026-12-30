@@ -9,7 +9,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 PLUGIN_DIR = str(REPO_ROOT / "de.galleon.numblock.sdPlugin")
 OUT_PROFILE = os.path.join(PLUGIN_DIR, "GalleonNumBlock.streamDeckProfile")
 
-VERSION = "1.4.0.0"
+VERSION = "1.5.0.0"
 PROFILE_UUID = "8A7E9B10-4D2C-4F1A-9E3B-1C2D3E4F5A6B"
 PAGE_ID = "3eb7a2d2-cdb4-437c-9408-5a0e40ae1dc0"
 DEFAULT_PAGE_ID = "7c91f2a4-8b10-4e3a-9d42-6a1f3c5e8b20"
@@ -46,7 +46,7 @@ def make_action(name, action_uuid, settings):
 
 def num_key(key_id):
     return make_action(
-        "NumBlock Taste",
+        "NumBlock Key",
         "de.galleon.numblock.key",
         {
             "autoNumLock": True,
@@ -64,7 +64,7 @@ def num_key(key_id):
 
 
 enter_action = make_action(
-    "Enter / Multifunktion",
+    "Enter / Multi-Function",
     "de.galleon.numblock.enter",
     {
         "doubleClickKey": "none",
@@ -80,7 +80,7 @@ enter_action = make_action(
 )
 
 dial_left = make_action(
-    "Rechenzeichen-Dial",
+    "Operator Dial",
     "de.galleon.numblock.dial",
     {
         "bgOpacity": 65,
@@ -96,7 +96,7 @@ dial_left = make_action(
 )
 
 dial_right = make_action(
-    "Rechenzeichen-Dial",
+    "Operator Dial",
     "de.galleon.numblock.dial",
     {
         "bgOpacity": 65,

@@ -77,7 +77,7 @@ def make_text_key(label, name, font_size=74, y_offset=-2, color=TEXT_MAIN, homin
     save_key_pair(img, os.path.join(KEYS_DIR, name))
 
 
-def make_enter_key(name="enter_hold_back", mode="back"):
+def make_enter_key(name="enter_hold_back", mode="back", hold_label="HOLD: PROFILE"):
     img, draw = draw_key_base(bg=ACCENT_ENTER_BG, border=ACCENT_ENTER_BORDER)
     show_hold = mode in ("back", "profile")
     cx, cy = SIZE // 2, int(SIZE * (0.42 if show_hold else 0.50))
@@ -124,7 +124,7 @@ def make_enter_key(name="enter_hold_back", mode="back"):
     elif mode == "profile":
         sub_color = (210, 165, 95, 255)
         sub_font = load_font(14 * SCALE, bold=True)
-        draw_centered_text(draw, "HOLD: PROFIL", sub_font, y_offset=38 * SCALE, color=sub_color)
+        draw_centered_text(draw, hold_label, sub_font, y_offset=38 * SCALE, color=sub_color)
 
     save_key_pair(img, os.path.join(KEYS_DIR, name))
 
@@ -245,9 +245,11 @@ def make_plugin_and_category_icons():
 for d in range(10):
     make_text_key(str(d), f"num_{d}", font_size=74, y_offset=(-4 if d == 5 else -2), homing_bar=(d == 5))
 
-make_text_key(",", "decimal", font_size=86, y_offset=14)
+make_text_key(".", "decimal", font_size=86, y_offset=14)
+make_text_key(",", "decimal_de", font_size=86, y_offset=14)
 make_enter_key("enter_hold_back", mode="back")
-make_enter_key("enter_hold_profile", mode="profile")
+make_enter_key("enter_hold_profile", mode="profile", hold_label="HOLD: PROFILE")
+make_enter_key("enter_hold_profile_de", mode="profile", hold_label="HOLD: PROFIL")
 make_enter_key("enter", mode="plain")
 make_backspace_key()
 make_text_key("+", "add", font_size=78, y_offset=-4, color=ACCENT_DIAL)

@@ -1,0 +1,27 @@
+{
+  "Description": "Vollwertiges 3×4 NumBlock-Plugin für die Corsair Galleon 100 SD mit Rechenzeichen auf den Drehreglern (+ / − und × / ÷) sowie frei belegbarer Multifunktion (Kurz drücken, Doppelklick, Lange gedrückt halten & Profilwechsel).",
+  "Name": "Galleon NumBlock",
+  "Category": "Galleon NumBlock",
+  "de.galleon.numblock.open": {
+    "Name": "NumBlock öffnen",
+    "Tooltip": "Öffnet das eingebettete Galleon-NumBlock-Profil (Rücksprung per Enter lange halten)."
+  },
+  "de.galleon.numblock.key": {
+    "Name": "NumBlock Taste",
+    "Tooltip": "Sendet echte Numpad-Tasten (0–9, Komma, etc.) inkl. Auto-NumLock sowie optionalem Doppelklick & Gedrückt-halten."
+  },
+  "de.galleon.numblock.enter": {
+    "Name": "Enter / Multifunktion",
+    "Tooltip": "Frei belegbare Multifunktionstaste: Kurz drücken = Enter, Doppelklick & Lange gedrückt halten frei belegbar (z. B. Profil zurück, Backspace, Esc)."
+  },
+  "de.galleon.numblock.dial": {
+    "Name": "Rechenzeichen-Dial",
+    "Tooltip": "Drehregler für + / − oder × / ÷ inkl. Entprellung und frei belegbarer Druck-Aktion.",
+    "Encoder": {
+      "TriggerDescriptions": {
+        "Rotate": "Rechenzeichen (+ / − oder × / ÷)",
+        "Push": "Zusatztaste (= / Esc / Zurück / Profil)"
+      }
+    }
+  }
+}

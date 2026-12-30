@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="en" data-i18n-title="title_dial">
 <head>
   <meta charset="utf-8" />
-  <title>Rechenzeichen-Dial</title>
+  <title>Operator Dial</title>
   <style>
     :root { --bg: #2d2d2d; --fg: #d8d8d8; --muted: #9a9a9a; --input: #3d3d3d; --border: #4a4a4a; --accent: #4cafff; }
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 12px; }
@@ -22,99 +22,101 @@
 </head>
 <body>
   <div class="row">
-    <label for="preset">Modus</label>
+    <label for="preset" data-i18n="mode">Mode</label>
     <select id="preset">
-      <option value="plus_minus" selected>Links: +  |  Rechts: −</option>
-      <option value="mul_div">Links: ×  |  Rechts: ÷</option>
-      <option value="custom">Benutzerdefiniert</option>
+      <option value="plus_minus" selected data-i18n="preset_plus_minus">Left: +  |  Right: −</option>
+      <option value="mul_div" data-i18n="preset_mul_div">Left: ×  |  Right: ÷</option>
+      <option value="custom" data-i18n="preset_custom">Custom</option>
     </select>
   </div>
 
   <div id="customBlock" class="hidden">
     <div class="row">
-      <label for="leftKey">Links drehen</label>
+      <label for="leftKey" data-i18n="rotate_left">Rotate left</label>
       <select id="leftKey">
-        <option value="add">+ (Numpad +)</option>
-        <option value="subtract">− (Numpad −)</option>
-        <option value="multiply">× (Numpad ×)</option>
-        <option value="divide">÷ (Numpad ÷)</option>
-        <option value="equals">=</option>
-        <option value="backspace">Zurück (Backspace)</option>
+        <option value="add" data-i18n="opt_add">+ (Numpad +)</option>
+        <option value="subtract" data-i18n="opt_subtract">− (Numpad −)</option>
+        <option value="multiply" data-i18n="opt_multiply">× (Numpad ×)</option>
+        <option value="divide" data-i18n="opt_divide">÷ (Numpad ÷)</option>
+        <option value="equals" data-i18n="opt_equals">=</option>
+        <option value="backspace" data-i18n="opt_backspace">Backspace</option>
       </select>
     </div>
     <div class="row">
-      <label for="rightKey">Rechts drehen</label>
+      <label for="rightKey" data-i18n="rotate_right">Rotate right</label>
       <select id="rightKey">
-        <option value="subtract">− (Numpad −)</option>
-        <option value="add">+ (Numpad +)</option>
-        <option value="divide">÷ (Numpad ÷)</option>
-        <option value="multiply">× (Numpad ×)</option>
-        <option value="equals">=</option>
-        <option value="backspace">Zurück (Backspace)</option>
+        <option value="subtract" data-i18n="opt_subtract">− (Numpad −)</option>
+        <option value="add" data-i18n="opt_add">+ (Numpad +)</option>
+        <option value="divide" data-i18n="opt_divide">÷ (Numpad ÷)</option>
+        <option value="multiply" data-i18n="opt_multiply">× (Numpad ×)</option>
+        <option value="equals" data-i18n="opt_equals">=</option>
+        <option value="backspace" data-i18n="opt_backspace">Backspace</option>
       </select>
     </div>
   </div>
 
   <div class="row">
-    <label for="pressKey">Dial drücken</label>
+    <label for="pressKey" data-i18n="press_dial">Press dial</label>
     <select id="pressKey">
-      <option value="equals">=</option>
-      <option value="esc">Esc (Eingabe löschen)</option>
-      <option value="backspace">Zurück (Backspace)</option>
-      <option value="enter">Enter (Numpad)</option>
-      <option value="numlock">NumLock</option>
-      <option value="profile_numblock">NumBlock öffnen (Plugin-Profil)</option>
-      <option value="profile_back">Vorheriges / Standard-Profil</option>
-      <option value="profile_named">Profil wechseln (Name)</option>
-      <option value="none">Keine Aktion</option>
+      <option value="equals" data-i18n="opt_equals">=</option>
+      <option value="esc" data-i18n="opt_esc_clear">Esc (Clear input)</option>
+      <option value="backspace" data-i18n="opt_backspace">Backspace</option>
+      <option value="enter" data-i18n="opt_enter">Enter (Numpad)</option>
+      <option value="numlock" data-i18n="opt_numlock">NumLock</option>
+      <option value="profile_numblock" data-i18n="opt_profile_numblock">Open NumBlock (Plugin profile)</option>
+      <option value="profile_back" data-i18n="opt_profile_back">Previous / Default profile</option>
+      <option value="profile_named" data-i18n="opt_profile_named">Switch profile (by name)</option>
+      <option value="none" data-i18n="opt_none">No action</option>
     </select>
   </div>
 
   <div id="profileRow" class="row hidden">
-    <label for="profileName">Profilname</label>
-    <input id="profileName" type="text" placeholder="Exakter Profilname" />
+    <label for="profileName" data-i18n="profile_name">Profile name</label>
+    <input id="profileName" type="text" placeholder="Exact profile name" data-i18n-placeholder="profile_name_placeholder" />
   </div>
 
   <div id="pageRow" class="row hidden">
-    <label for="profilePage">Ziel-Seite</label>
+    <label for="profilePage" data-i18n="target_page">Target page</label>
     <select id="profilePage">
-      <option value="-1" selected>Standard (nicht ändern)</option>
-      <option value="0">Seite 1 (Index 0)</option>
-      <option value="1">Seite 2 (Index 1)</option>
-      <option value="2">Seite 3 (Index 2)</option>
-      <option value="3">Seite 4 (Index 3)</option>
-      <option value="4">Seite 5 (Index 4)</option>
-      <option value="5">Seite 6 (Index 5)</option>
-      <option value="6">Seite 7 (Index 6)</option>
-      <option value="7">Seite 8 (Index 7)</option>
-      <option value="8">Seite 9 (Index 8)</option>
-      <option value="9">Seite 10 (Index 9)</option>
+      <option value="-1" selected data-i18n="page_default">Default (unchanged)</option>
+      <option value="0" data-i18n="page_1">Page 1 (Index 0)</option>
+      <option value="1" data-i18n="page_2">Page 2 (Index 1)</option>
+      <option value="2" data-i18n="page_3">Page 3 (Index 2)</option>
+      <option value="3" data-i18n="page_4">Page 4 (Index 3)</option>
+      <option value="4" data-i18n="page_5">Page 5 (Index 4)</option>
+      <option value="5" data-i18n="page_6">Page 6 (Index 5)</option>
+      <option value="6" data-i18n="page_7">Page 7 (Index 6)</option>
+      <option value="7" data-i18n="page_8">Page 8 (Index 7)</option>
+      <option value="8" data-i18n="page_9">Page 9 (Index 8)</option>
+      <option value="9" data-i18n="page_10">Page 10 (Index 9)</option>
     </select>
   </div>
 
   <div class="row">
-    <label for="bgOpacity">Deckkraft</label>
+    <label for="bgOpacity" data-i18n="opacity">Opacity</label>
     <input id="bgOpacity" type="range" min="0" max="100" step="5" value="65" style="flex:1; accent-color: var(--accent);" />
     <span id="bgOpacityVal" style="width: 38px; text-align: right; color: var(--fg);">65 %</span>
   </div>
 
   <div class="row">
-    <label for="debounceMs">Entprellung (ms)</label>
+    <label for="debounceMs" data-i18n="debounce_ms">Debounce (ms)</label>
     <input id="debounceMs" type="number" min="0" max="1000" step="20" value="180" />
   </div>
 
   <div class="check-row">
     <input id="useBuiltinIcon" type="checkbox" checked />
-    <label for="useBuiltinIcon">Display-Grafik automatisch setzen</label>
+    <label for="useBuiltinIcon" data-i18n="use_builtin_dial_icon">Set display graphic automatically</label>
   </div>
 
-  <div class="hint">
-    Die Entprellung (180 ms) verhindert versehentliches „+++“ beim schnellen Drehen. Auf 0 setzen für jeden einzelnen Rastpunkt.
+  <div class="hint" data-i18n="hint_dial">
+    Debouncing (180 ms) prevents accidental "+++" when rotating quickly. Set to 0 to trigger on every detent.
   </div>
 
+  <script src="i18n.js"></script>
   <script>
     let ws, uuid, settings = {};
     function connectElgatoStreamDeckSocket(inPort, inUUID, inRegisterEvent, inInfo, inActionInfo) {
+      if (window.GalleonI18n) window.GalleonI18n.applyI18nFromInfo(inInfo);
       uuid = inUUID;
       const actionInfo = JSON.parse(inActionInfo);
       settings = (actionInfo.payload && actionInfo.payload.settings) || {};
